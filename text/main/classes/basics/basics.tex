@@ -752,7 +752,14 @@ As we can see in \cref{exec:classes:kahan_sum:doctest}, it does exactly that.
 In program \programUrl{classes:kahan_user} given as \cref{lst:classes:kahan_user}, we now use our new \pythonil{KahanSum} class to sum up some numbers.
 We compare its result with the built-in function~\pythonilIdx{sum} and the exact summation function~\pythonilIdx{fsum} from the \pythonilIdx{math} module.
 We find that all three summation algorithms can correctly add up \pythonil{[1e-15, 1e-14, 1e-13, 1e-16, 1e-12]} to~\pythonil{1.1111e-12}.
-\pythonilIdx{sum} returns \pythonil{0.0} for the sum of~\pythonil{[1e+18, 1, -1e+18]} as well as for~\pythonil{[1e+36, 1e+18, 1, -1e+36, -1e+18]}.
+
+One would expect that the n{\"i}ve \pythonilIdx{sum} should return \pythonil{0.0} for the sum of~\pythonil{[1e+18, 1, -1e+18]} as well as for~\pythonil{[1e+36, 1e+18, 1, -1e+36, -1e+18]}.
+However, its implementation changed in \python~3.12 from simple addition to now also use \citeauthor{N1974REVZSES}'s summation~\cite{PSF:P3D:WNIP:WNIP31OLC}.
+So it will actually also give us \pythonil{1.0} as the result of \pythonil{sum()[1e+18, 1, -1e+18])}.
+(There goes my example.)
+Anyway, on \pythonil{[1e+36, 1e+18, 1, -1e+36, -1e+18]}, it still yields~\pythonil{0}.
+That's because unlike our method, it uses only an error sum of order~1.
+
 \pythonil{KahanSum} and \pythonilIdx{fsum} both correctly compute~\pythonil{1.0} for both cases.
 If we include even larger numbers and compute the sum over~\pythonil{[1e+36, 1e+72, 1e+18, -1e+36, -1e+72, 1, -1e+18]}, our \pythonil{KahanSum} returns~\pythonil{0.0} instead of the correct result~\pythonil{1.0}.
 \pythonilIdx{fsum} indeed computes the correct result, whereas~\pythonilIdx{sum} is way off and returns~\pythonil{-1e18}.
