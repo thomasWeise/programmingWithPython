@@ -22,7 +22,7 @@ In this sense, one could say that if a class \pythonil{ClassA} is a subclass of 
 \end{sloppypar}%
 %
 \begin{equation}%
-\pythonil{ClassA} \subseteq \pythonil{ClassB} \Leftrightarrow \pythonil{issubclass(ClassA, ClassB)}\pythonIdx{issubclass}%
+\pythonil{issubclass(ClassA, ClassB)} \Rightarrow \pythonil{ClassA} \subseteq \pythonil{ClassB}\pythonIdx{issubclass}%
 \end{equation}%
 %
 Another perspective is the concept of specialization.
@@ -252,7 +252,7 @@ Notice that both subclasses of \pythonil{Polygon} offer some \pglspl{doctest} in
 While I needed to keep the \pglspl{docstring} short to be able to fit the listings on pages, these \pglspl{doctest} still are instructive for the user.
 
 In program \programUrl{classes:shape_user} illustrated as \cref{lst:classes:shape_user}, we now use all the classes derived from \pythonil{Shape}.
-All of them support the methods \pythonil{area} and \pythonil{permeter}.
+All of them support the methods \pythonil{area} and \pythonil{perimeter}.
 
 We declare a variable \pythonil{shapes} to hold a list of one instance for each of these subclasses.
 We can annotate the list with the \pgls{typeHint} \pythonil{list[Shape]}.
