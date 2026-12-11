@@ -60,7 +60,7 @@ In other words, applying the index \pythonil{[a:b]}\pythonIdx{[i:j]}\pythonIdx{s
 Doing this is called \emph{string slicing}\pythonIdx{str!slicing}\pythonIdx{slicing}\pythonIdx{slice}.
 \pythonil{"Hello"[0:3]} yields a string composed of the characters at positions~0, 1, and~2 inside \pythonil{"Hello"}, i.e., \pythonil{"Hel"}.
 The end index is always excluded, so the character at index~3 is not part of the result.
-If we do \pythonil{"Hello"[1:3]}, we get \pythonil{"He"}, because only the characters at indices~1 and~2 are included.
+If we do \pythonil{"Hello"[1:3]}, we get \pythonil{"el"}, because only the characters at indices~1 and~2 are included.
 If we do not specify an end index, then everything starting at the start index until the end of the string is included.
 This means that \pythonil{"Hello"[2:]} will return all the text starting at index~2, which is \pythonil{"llo"}.
 We can also use negative indices, if we want.
@@ -252,11 +252,11 @@ It therefore becomes \pythonil{"sin(0.25pi) is approximately 0.70711."}.%
 %
 \begin{sloppypar}%
 We can also use the scientific notation.
-The format speciier \pythonilIdx{:e} simply prints a number in scientific notation back from \cref{sec:scientificNotation}.
+The format specifier \pythonilIdx{:e} simply prints a number in scientific notation back from \cref{sec:scientificNotation}.
 \pythonilIdx{:.3g} uses scientific notation, but only presents three digits, whereas \pythonilIdx{:.4g} would present four digits, and so on{\dots}
 \pythonil{f"\{1.2359817e12\}\ is \{1.2359817e12:e\}\ and approximately \{1.2359817e12:.3g\}."} prints the same number three times.
 First, it is simply rendered as normal \pythonilIdx{float} value, then it is rendered in scientific notation, and then it is rendered in scientific notation, but rounded to three digits.
-This gives us \pythonil{"235981700000.0 is 1.235982e+12 and approximately 1.24e+12."}.%
+This gives us \pythonil{"1235981700000.0 is 1.235982e+12 and approximately 1.24e+12."}.%
 \end{sloppypar}%
 %
 The keen reader may have encountered a question at this stage:
@@ -350,7 +350,7 @@ It has a length greater than~0.
 \pythonil{len(\"False\")} gives us~5.
 Therefore, \pythonil{\"False\"} has truth value \pythonilIdx{True}, meaning that \pythonil{bool(\"False\")}\pythonIdx{bool({\textquotedbl}False{\textquotedbl})} actually yields \pythonilIdx{True}!
 
-The empty string, on the other hand, has lengh zero.
+The empty string, on the other hand, has length zero.
 Therefore, it has a truth value of \pythonilIdx{False}, i.e., \pythonil{bool(\"\")}\pythonIdx{bool(\textquotedbl\textquotedbl)} gives us \pythonilIdx{False}.
 Any other string, for example \pythonil{\"blabla\"} is also none-empty and thus has truth value \pythonil{True}.
 
@@ -459,7 +459,7 @@ First-time readers can safely skip over it.}%
 \begin{figure}%
 \centering%
 \includegraphics[width=0.65\linewidth]{\currentDir/unicodeCharacterTableSubset}%
-\caption{A subset of the \pgls{unicode} character table including the Basic Lating characters as well as some Simplified Chinese characters~(简体中文)\scite{SCR1956ROTSCOPTSCCS1}.}%
+\caption{A subset of the \pgls{unicode} character table including the Basic Latin characters as well as some Simplified Chinese characters~(简体中文)\scite{SCR1956ROTSCOPTSCCS1}.}%
 \label{fig:unicodeCharacterTableSubset}%
 \end{figure}%
 %
@@ -489,7 +489,9 @@ Today, the vast majority of computers and systems understand one common standard
 Therefore, \python\ uses \pgls{unicode} as well\pythonIdx{str!unicode}.
 
 \cref{fig:unicodeCharacterTableSubset} illustrates a subset of the \pgls{unicode} code table, including the Basic Latin characters, which are basically still compatible with~ASCII, and some Simplified Chinese characters~(简体中文)\scite{SCR1956ROTSCOPTSCCS1}.
-Most \pgls{unicode} characters can be identified by a number represented as four hexadecimal digits (mentioned back in \cref{sec:int:bitstrings}).
+Many \pgls{unicode} characters can be identified by a number represented as four hexadecimal digits (mentioned back in \cref{sec:int:bitstrings}).\footnote{%
+Four hex digits cover only the Basic Multilingual Plane; many assigned characters are in supplementary planes.%
+}
 The rows \cref{fig:unicodeCharacterTableSubset} are annotated with the first three of these digits and the columns with fourth and last hexadecimal digits.
 
 \python\ allows us to enter \pgls{unicode} characters via a special escape code starting with \pythonil{\\u}\pythonIdx{\textbackslash{u}} followed by these four digits.
@@ -497,7 +499,10 @@ This is very useful.
 Imagine that you are sharing a program file with some colleagues.
 Depending on how their computer encodes text, the Basic Latin characters are usually interpreted correctly.
 But some computers may misinterpret \pgls{unicode} text as something else because the mix up the file encoding.
-If we use the \pythonil{\\u}-based\pythonIdx{\textbackslash{u}} escape, then we can represent \emph{any} character as Basic Latin text sequence.
+If we use the \pythonil{\\u}-based\pythonIdx{\textbackslash{u}} escape, then we can represent the characters as Basic Latin text sequences.\footnote{%
+This holds only for the characters in the Basic Multilingual Plane, up to code point \pythonil{U+FFFF}. %
+For higher code points, we can use the \pythonil{\\U}\pythonIdx{\textbackslash{U}} escape with eight hexadecimal digits. %
+}
 It is also useful if we want to, e.g., enter Chinese text on a machine that does not have an \pgls{IME} or other corresponding tools, or text in any other kind of language where we do not have corresponding keys on the keyboard~(see, e.g., \cref{lst:variables:pi_liu_hui} later on).
 
 Anyway, in \cref{exec:str_unicode}, we use the information obtained in \cref{fig:unicodeCharacterTableSubset} to print the Chinese text \inQuotes{你好。} standing for \inQuotes{Hello.} and pronounced as \inQuotes{N{\v{\i}} h{\v{a}}o.} as a unicode-escaped string.
@@ -537,7 +542,7 @@ Multi-line strings solve the problem that we sometimes want to enter text as str
 Finally, we learned that strings internally are \pgls{unicode} character sequences.
 \pgls{unicode} is a standard that maps the characters of all common languages to numbers.
 We can look up the number corresponding to a character in a \pgls{unicode} code table.
-Usually, these are four-digit hexadecimal numbers, which we can then use with the special \pythonil{\\u}\pythonIdx{\textbackslash{u}} escape codes in \python.
+Usually, these are four-digit hexadecimal numbers, which we can then use with the special \pythonil{\\u}\pythonIdx{\textbackslash{u}} escape code, or eight-digit hexadecimal numbers, for which the \pythonil{\\U}\pythonIdx{\textbackslash{U}} escape code exist in \python.
 This allows us to basically represent arbitrary text from arbitrary languages using only the Basic Latin characters.%
 \endhsection%
 %

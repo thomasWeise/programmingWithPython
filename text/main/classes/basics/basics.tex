@@ -38,9 +38,9 @@ There could even be nested hierarchies of operations that you would like to supp
 Obviously, these operations will be implemented differently for the different output formats.
 
 We could try to solve this by making different modules for different output formats.
-Each modul could contain functions of the same name and \pglspl{signature}, realizing the required behaviors.
+Each module could contain functions of the same name and \pglspl{signature}, realizing the required behaviors.
 But this would be a huge hassle.
-The bibbest problem would be that there would be no way to define a central blueprint of \inQuotes{how the \pgls{API} looks like.}
+The biggest problem would be that there would be no way to define a central blueprint of \inQuotes{how the \pgls{API} looks like.}
 It can easily lead to inconsistencies during the software life cycle.
 If we slightly change the \pgls{signature} of one function, we need to implement this in all of the modules.
 There also is no way that a \pgls{linter} like \ruff\ could tell is if some module is no longer synchronized due to the lack of a central blueprint.
@@ -51,14 +51,14 @@ These operations could just \pythonilIdx{raise} a \pythonilIdx{NotImplementedErr
 Then, for each output format, we could derive a new subclass from this base class with the actual implementation of the methods.
 The code on the user side could treat all these different document types the same, because all of them would be instances of \pythonil{Document} with the same operations.
 The format-specific stuff would all be invisible to the user, exactly as it should be.
-\Pglspl{linter} then can also tell us if one certain implementation of the subclass does not correctly adher to the \pgls{API} defined in the base class.
+\Pglspl{linter} then can also tell us if one certain implementation of the subclass does not correctly adhere to the \pgls{API} defined in the base class.
 So the second important use case for classes are that they offer us a very nice abstraction for defining and implementing \pglspl{API}.
 
 Classes therefore can solve two important problems where the basic datatypes, collections, and plain functions we learned about are not sufficient:
 First, they allow us to semantically and clearly group data and operations together.
 Second, they offer us a simple way to group several operations into one \pgls{API}, which then -- transparently to the user -- can be implemented in different ways.
 In this chapter, we discuss \pythoniles{class} in \python.
-Syntactly, \pythoniles{classes} follow the general blueprint below\scite{PSF:P3D:TPT:C}.%
+Syntactically, \pythoniles{classes} follow the general blueprint below\scite{PSF:P3D:TPT:C}.%
 %
 \pythonSyntax{syntax/class_init_method.py}%
 \FloatBarrier%
@@ -216,7 +216,7 @@ After properly defining our initializer, we can now do something like~\pythonil{
 This creates a new object as an instance of our \pythonilIdx{class} \pythonil{Point}.
 Therefore, first, the necessary memory for~\pythonil{p} is allocated.
 Then, the initializer is invoked as~\pythonil{\_\_init\_\_(p, 1, 2)}.
-After the initializer is completed, the object is stored in the varible, i.e., \pythonil{p} now refers to a \pythonil{Point}~object.
+After the initializer is completed, the object is stored in the variable, i.e., \pythonil{p} now refers to a \pythonil{Point}~object.
 The attribute \pythonil{p.x} has the value~\pythonil{1} and \pythonil{p.y} has value~\pythonil{2}.
 
 From the knowledge that \pythonil{p} is an instance of \pythonil{Point}, we can immediately see that \pythonil{p.x} and \pythonil{p.y} are its x-\ and y\nobreakdashes-coordinate, respectively.
@@ -427,14 +427,14 @@ Then the question is \emph{How should the state of an object be changed?}
 The vast majority of our classes will have more than one instance attributes.
 All the attributes of an object together make up its state and form a semantic unit.
 
-If an object has multiple attributes, these attributes may be inter-related and their values depent on each other.
+If an object has multiple attributes, these attributes may be inter-related and their values depend on each other.
 We would not want that somebody can change the attributes willy-nilly.
 Often we want to design mutable objects such that the values of their mutable attributes can only be accessed via methods.
 The methods and attributes of a class from a semantic unit, too.
 The methods are written by the same programmer(s) who designed the attributes.
 These programmers know exactly how the attributes can be changed in a consistent and meaningful way.
 
-We now explore exactly such a secario.
+We now explore exactly such a scenario.
 We have a class whose attributes are tightly inter-related, such that it would not make any sense to allow a user to change them separately.
 Instead, we implement methods that can change the attributes in a consistent way and query information from the object.
 Of course, being the math nerds we are, we will do this on the example of a mathematical algorithm.
@@ -449,10 +449,10 @@ We learned that the datatype \pythonilIdx{float} can represent numbers accuratel
 This is illustrated in \cref{exec:classes:adding_floats_error}:
 If we add~\pythonil{1} to~$10^{15}=\pythonil{1e15}$, the correct result is~\pythonil{1000000000000001.0}.
 As you can count, there are 16 digits before the decimal dot, two~\pythonils{1} and 14~\pythonils{0}.
-Consequenly, adding~\pythonil{1} to~$10^{16}=\pythonil{1e16}$ would require 17~digits.
+Consequently, adding~\pythonil{1} to~$10^{16}=\pythonil{1e16}$ would require 17~digits.
 This exceeds the capacity of our \pythonils{float}.
 Hence, the least-significant digit just \inQuotes{falls off.}
-The result of \pythonil{1e16 + 1} computed mit \pythonils{float} is still~\pythonil{1e16}.
+The result of \pythonil{1e16 + 1} computed with \pythonils{float} is still~\pythonil{1e16}.
 It is not possible to represent the number~$1+10^{16}$ exactly with the 64~bit double precision floating point numbers that \python\ offers\scite{PSF:P3D:TPT:FPAIAL,IEEE2019ISFFPA,H1997IS7FPN}.
 
 Usually, that itself is totally fine:
@@ -572,7 +572,7 @@ The second-order \citeauthor{K1965PFRORTE}-\citeauthor{B1968NSIMA}-\citeauthor{N
 %
 \aAssign{\aVar{sum}}{0}\aSep%
 \aAssign{\aVar{cs}}{0}\aSep%
-\aAssign{\aVar{ccs}}{0}\algoCmtEndline{Initialze sum, 1st order- and 2nd order error.}%
+\aAssign{\aVar{ccs}}{0}\algoCmtEndline{Initialize sum, 1st order- and 2nd order error.}%
 %
 \For(\algoCmtInline{For each of the $n$ numbers to add.}){$\aVar{i} \in \intRange{0}{n-1}$}{%
 \aAssign{\aVar{t}}{\aVar{sum}+\aArrayIndex{\aVar{x}}{\aVar{i}}}\algoCmtEndline{Compute the sum and (below) the first-order error term\scite{B1968NSIMA,K1965PFRORTE}.}%
@@ -643,7 +643,7 @@ An implementation of the second-order \citeauthor{K1965PFRORTE}-\citeauthor{B196
 %
 \gitExec{exec:classes:kahan_sum:doctest}{\programmingWithPythonCodeRepo}{.}{_scripts_/pytest_doctest.sh classes kahan_sum.py}%
 \listingToolOutput{classes:kahan_sum:doctest}{%
-The output of \pytest\ executing the \pglspl{doctest} for our \pythonil{KahanSum} class in module \programUrl{classes:kahan_sum}: The test succeds without error.}%
+The output of \pytest\ executing the \pglspl{doctest} for our \pythonil{KahanSum} class in module \programUrl{classes:kahan_sum}: The test succeeds without error.}%
 %
 \gitLoadAndExecPython{classes:kahan_user}{}{classes}{kahan_user.py}{}%
 \listingPythonAndOutput{classes:kahan_user}{%
@@ -780,7 +780,7 @@ This leads to two questions:%
 The answer to the first question is fairly simple:
 If you use only a single summation variable, as \pythonil{sum} does, then you can be precise to about 15 to 16~digits and lose all decimals beyond that.
 If you have one summation variable and a first-order error term \pythonil{cs}, then you basically gain about another 15~or 16~digits for representing intermediate results more precisely.
-With the second-order error term~\pythonil{ccs}, we can mantain an intermediate result with 45 to 48~digits.
+With the second-order error term~\pythonil{ccs}, we can maintain an intermediate result with 45 to 48~digits.
 This allows us to add \pythonil{1} to \pythonil{1e36} and then subtract \pythonil{1e36} again to get~\pythonil{1}.
 But if we try to add \pythonil{1e72}, then we will clearly exceed this 48~digit window and the~\pythonil{1} gets lost.
 So with our \pythonil{KahanSum} with two error terms, we can have intermediate results of maybe up to 48~digits.
@@ -811,7 +811,7 @@ Classes allow us to solve two problems in programming.%
 \begin{enumerate}%
 \item Wan semantically group data and the operations on the data together.%
 \item We can define interfaces, i.e., \pglspl{API}, that consist of multiple operations. %
-We can then create different realizations of the iterface that implement these operations in different ways.%
+We can then create different realizations of the interface that implement these operations in different ways.%
 \end{enumerate}%
 %
 So far, we focussed on the first concept.
@@ -833,7 +833,7 @@ Of course, there can also by hybrid designs, e.g., classes where some attributes
 Let us revisit the two example scenarios that we discussed so far.
 Instances of our \pythonil{Point} class store a pair of coordinates in the two-dimensional Euclidean plane.
 The operation \pythonil{distance} is inseparably linked to this data structure.
-When developing it, we also learned that the first design principle mentioned above, mking objects \emph{immutable}, is a good idea.
+When developing it, we also learned that the first design principle mentioned above, making objects \emph{immutable}, is a good idea.
 Here, the values of the attributes of an object are set only during its initialization~(in the \dunder{init} method) and never change.
 Then there can never be any confusion about the values of the attributes.
 It cannot happen that one part of our process has a reference to a \pythonil{Point} variable and \inQuotes{thinks} that it's coordinates are~$(0,1)$, but some other code changed the coordinates to something else.
@@ -862,7 +862,7 @@ Similarly, marking attributes as private by using names starting with a double u
 The \python\ interpreter applies some name mangling\scite{PEP8} to make them harder to access, but a crafty programmer can still read and write them.
 Tools like \mypy, however, will also spot such misconduct.
 
-\python\ places the responsibility into our hands to properly adher to standards and coding rules.
+\python\ places the responsibility into our hands to properly adhere to standards and coding rules.
 But it does not enforce such behavior.
 
 In the next section, we will see how inheritance of classes in \python\ can be used to implement \pglspl{API}, which is the second big use-case of classes.%

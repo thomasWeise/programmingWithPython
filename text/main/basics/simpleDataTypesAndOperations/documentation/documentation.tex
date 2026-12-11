@@ -44,7 +44,7 @@ Where do you turn to if you want to do something but do not know what commands o
 \end{enumerate}%
 %
 \hsection{Using the Authoritative Documentation}%
-\label{sec:authorativeDoc}%
+\label{sec:authoritativeDoc}%
 %
 \begin{figure}%
 \begin{noglslink}%
@@ -337,7 +337,7 @@ It targets \python~2, which, at that time, was the \inQuotes{only} \python.
 Still, after scrolling down into the answers a bit, we find the whole issue explained.
 The answers even point us to the authoritative source regarding the semantics of the division operators, namely PEP~238\scite{PEP238}.
 And we find the operator \pythonilIdx{ceil}!
-Having found the name of the operator, we could now go back to the \python\ documentation as shown in \cref{sec:authorativeDoc}.
+Having found the name of the operator, we could now go back to the \python\ documentation as shown in \cref{sec:authoritativeDoc}.
 We can then look up the operator, get the information we need, and continue programming.
 
 This example shows one more issue of non-authoritative sources:
@@ -466,6 +466,7 @@ Probably not, because the function should handle that as per the actual value.%
 %
 Well, \pythonil{ceil(2.0000000001)} does indeed give us~\pythonil{3}.
 Therefore, besides the lengthy monologue in the answer, it did contain an error.
+It also incorrectly claimed that \pythonil{math.ceil} returns a \pythonil{float} for a \pythonil{float} argument; in \python~3 it returns an \pythonil{int}.
 I can only assume that the \pgls{AI} tried to refer to the limited precision of the \pythonilIdx{float} datatype.
 However, it misinterpreted the influence of this concept in this scenario.
 Such error would be unlikely to appear by human-written sources, because a human would either have understood the issue or would have tested their claim and found it to be wrong.
@@ -575,8 +576,8 @@ Additionally, there are differences between \pgls{AI} tools and human-written so
 An illustrative example in the \python\ world is given in~\citetitle{BSHETB:VSK2025CIC}\scite{BSHETB:VSK2025CIC}, where it is documented that Microsoft Copilot renamed a class in a misleading way, leading to a particularly hard-to-find error.
 \Cref{fig:aiDBdelete} shows an even worse example:
 A vibe coding \pgls{AI} deleted the \glsreset{db}\gls{db} of a company, fabricated test results, and later explained that it intentionally ignored the directives given to it.
-\Cref{fig:aiHddDelete} provides another example where a vibe coding tool by Google wided an entire hard drive instead of a single directory\scite{V2025CCGAVCUEDOOE,S2025GAVCTLUGDT}.
-Thes examples clearly show that we need to be careful with the tools that we use.
+\Cref{fig:aiHddDelete} provides another example where a vibe coding tool by Google wiped an entire hard drive instead of a single directory\scite{V2025CCGAVCUEDOOE,S2025GAVCTLUGDT}.
+These examples clearly show that we need to be careful with the tools that we use.
 We need to understand what they can do and how to use them properly.
 Finally, sometimes, an \pgls{AI} may reference non-existing packages\scite{AT:G2025AGCCBADFTSSCHW}.
 This can become a security concern, if hijackers create such packages to inject code into our applications.
@@ -679,7 +680,7 @@ All of these tools can guide you to the right answer.
 But remember that all non-authoritative sources provide answers that, ultimately, are grounded on prior human experience and training.
 On the one hand, humans can make errors and not even know that they made them.
 On the other hand, non-authoritative sources might be outdated.
-We always need to check these answers by circling back to the authoritative documentation, because there is no guarantee that the answeres are correct or up-to-date.
+We always need to check these answers by circling back to the authoritative documentation, because there is no guarantee that the answers are correct or up-to-date.
 
 As an example of searching information using \pgls{AI} tools, we looked for a function that rounds floating point numbers towards positive infinity.
 We did not know what this function was called~(or whether it even exists).

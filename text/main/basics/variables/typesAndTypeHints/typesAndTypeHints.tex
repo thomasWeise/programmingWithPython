@@ -211,7 +211,7 @@ The more such tools we have \emph{and actively use}, the more likely it is that 
 When reading the text, you may think:
 \emph{\inQuotes{\mypy\ is additional software. %
 If I want to use it, I need to install it and I will have to learn its command line parameters. %
-Everytime I do use it and apply it to some \python\ code, I need to open the \pgls{terminal}, go into the directory where my program code is located, run the \mypy\ program, and read the output. %
+Every time I do use it and apply it to some \python\ code, I need to open the \pgls{terminal}, go into the directory where my program code is located, run the \mypy\ program, and read the output. %
 This is, like, lots of work. %
 Why do I need to bother?}}
 There are two answers, the first one is \emph{\inQuotes{This will improve the quality of your code.}}
@@ -332,7 +332,7 @@ The results of static type checking with \mypy\ of the program \programUrl{varia
 We now annotate our good old program \programUrl{variables:types} from \cref{lst:variables:types} with \pglspl{typeHint} as a small exercise.
 The variable \pythonil{int_var}, in which we want to store the integer value~\pythonil{8}, will be annotated with \pythonil{: int}.
 The variable \pythonil{float_var}, in which we want to store the floating point number~\pythonil{3.0}, will be annotated with \pythonil{: float}.
-The variable \pythonil{str_var}, in which we want to store the string~\pythonil{\"float_var = 3.0\"}, wird mit will be annotated with \pythonil{: str}.
+The variable \pythonil{str_var}, in which we want to store the string~\pythonil{\"float_var = 3.0\"}, will be annotated with \pythonil{: str}.
 The variable \pythonil{bool_var}, in which we want to store the value~\pythonil{False}, will be annotated with \pythonil{: bool}.
 And, finally, the variable \pythonil{none_var}, in which we want to store \pythonil{None}, will be annotated with \pythonil{: None}.
 This produces \cref{lst:variables:types_hints}, which we can check with \mypy\ and obtain \cref{exec:variables:variable_types_hints:mypy}.

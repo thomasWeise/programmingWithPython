@@ -18,7 +18,7 @@ All exception objects instances of this class.
 It has a subclass \pythonilIdx{Exception}.
 All instances of \pythonilIdx{Exception} are \pythonilsIdx{BaseException}, but not all \pythonilsIdx{BaseException} are \pythonilsIdx{Exception}.
 \pythonilIdx{ArithmeticError} is a subclass of \pythonilIdx{Exception}, meaning that all \pythonilsIdx{ArithmeticError} are \pythonilsIdx{Exception}~(but not vice versa).
-In this sense, one could say that if a class \pythonil{ClassA} is a subclass of a class \pythonil{ClassB}, i.e., if \pythonil{issubclass(ClassA, ClassB)}\pythonIdx{issubclass}, then \pythonil{ClassA} is also a subset of \pythonil{ClassB}.%
+If we consider classes as sets, then one could say that if a class \pythonil{ClassA} is a subclass of a class \pythonil{ClassB}, i.e., if \pythonil{issubclass(ClassA, ClassB)}\pythonIdx{issubclass}, then \pythonil{ClassA} is also a subset of \pythonil{ClassB}.%
 \end{sloppypar}%
 %
 \begin{equation}%
@@ -129,7 +129,7 @@ In file \programUrl{classes:circle} given as \cref{lst:classes:circle}, we defin
 By writing \pythonil{class Circle(Shape)}\pythonIdx{class}, we declare it as a subclass\pythonIdx{class} of \pythonil{Shape}.
 Via its initializer \dunder{init}, we supply two parameters.
 The first one is \pythonil{center}, which is an instance of our class \pythonil{Point} from \cref{lst:classes:point}.
-Der zweite ist \pythonil{radius}, which can either be an \pythonil{int} or a \pythonil{float}.
+The second is \pythonil{radius}, which can either be an \pythonil{int} or a \pythonil{float}.
 The initializer first checks if \pythonil{radius} is a finite and positive number.
 Otherwise, it raises\pythonIdx{raise} a \pythonilIdx{ValueError}.
 The initializer of the class\pythonIdx{class}~\pythonil{Point} already ensures that both coordinates of \pythonil{point} will be finite, so we do not need to check these.
@@ -188,7 +188,7 @@ Our goal here is to provide a base class for different types of \pythonils{Polyg
 We do not actually want to implement a data structure for arbitrary polygons directly.
 So the method \pythonil{points} raises\pythonIdx{raise} an \pythonil{NotImplementedError} and thus must be implemented by the subclasses that we will develop later.
 
-So we assume that non-abstract sublclasses of \pythonil{Polygon} will always implement method \pythonil{points} appropriately, to return the sequence of corner points of the polygon.
+So we assume that non-abstract subclasses of \pythonil{Polygon} will always implement method \pythonil{points} appropriately, to return the sequence of corner points of the polygon.
 If we know the sequence corner points and also know that they are connected by straight lines, then we can easily compute the perimeter of such a shape.
 We can thus implement the method \pythonil{perimeter} as follows:
 We iterate over the instances of~\pythonil{Point} returned by~\pythonil{points()}.

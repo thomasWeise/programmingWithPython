@@ -7,7 +7,7 @@ Integer arithmetic is also the very first thing you learn here.
 The integers include all whole numbers and negative numbers and zero, without fractions and decimals.
 
 In many programming languages, there are different integer datatypes with different ranges.
-In \pgls{Java}, a \pythonil{byte} is an integer datatype with range~\intRange{-2^7}{2^7-1}, a \pythonil{short} has range~\intRange{-2^{15}}{2^{17}-1}, an \pythonilIdx{int} has range~\intRange{-2^{31}}{2^{31}-1}, and \pythonil{long} has range~\intRange{-2^{63}}{2^{63}-1}, for example.
+In \pgls{Java}, a \pythonil{byte} is an integer datatype with range~\intRange{-2^7}{2^7-1}, a \pythonil{short} has range~\intRange{-2^{15}}{2^{15}-1}, an \pythonilIdx{int} has range~\intRange{-2^{31}}{2^{31}-1}, and \pythonil{long} has range~\intRange{-2^{63}}{2^{63}-1}, for example.
 The draft for the \softwareStyle{C17} standard for the \pgls{C}~programming language lists five signed and five unsigned integer types, plus several ways to extend them\scite{ISOIEC98892017PLCWDOS}.
 The different integer types of both languages have different ranges and sizes, and the programmer must carefully choose which she needs to use in which situation.
 
@@ -145,12 +145,12 @@ The \pythonil{10} on the right hand side of the binary representation disappeare
 
 \hinput{.}{numberTable.tex}
 
-Besides the binary representation of integer numbers, which is to the~base~2, there also exists the hexadecimal representation~(base~16) and the octal representation~(base~7).
+Besides the binary representation of integer numbers, which is to the~base~2, there also exists the hexadecimal representation~(base~16) and the octal representation~(base~8).
 We can obtain the hexadecimal representation of~22 by computing \pythonil{hex(22)}\pythonIdx{hex} and get \pythonil{0x16}\pythonIdx{0x}, which corresponds to~$1*16^1+6*1=22$.
 We can also enter hexadecimal numbers in the console like \pythonil{0x16}, which yields~\pythonil{22}.
 The octal representation of~22 is obtained as \pythonil{oct(22)}\pythonIdx{oct}, which produces \pythonil{0o26}\pythonIdx{0o}, which, in turn, corresponds to~$2*8^1+6$.
 Similarly, this octal number can be entered as \pythonil{0o26}.
-As a refresher on these numerical systems, we include \cref{tbl:numbersBases}, which illustrates decimal, binary, octal, and hexdecimal notations of the first couple of natural numbers.
+As a refresher on these numerical systems, we include \cref{tbl:numbersBases}, which illustrates decimal, binary, octal, and hexadecimal notations of the first couple of natural numbers.
 
 You may wonder:~\inQuotes{How does an \pythonil{int} know whether it was entered in hexadecimal, octal, binary, or decimal notation?}
 It does not.

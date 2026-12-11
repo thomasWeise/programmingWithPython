@@ -65,7 +65,7 @@ In this chapter, we will investigate all of these concepts beyond what we did no
 Iterating over a set and the result: %
 Every time we run the program, the output is likely to be different.%
 Compare \cref{exec:iteration:set_iteration} and \cref{exec:iteration:set_iteration_2} and you will see that they are (probably) different.}{}%
-\listingBox{exec:iteration:set_iteration_2}{Execuring program \programUrl{iteration:set_iteration} a second time. This time, the output should be different from \cref{exec:iteration:set_iteration}.}{,style=text_style}%
+\listingBox{exec:iteration:set_iteration_2}{Executing program \programUrl{iteration:set_iteration} a second time. This time, the output should be different from \cref{exec:iteration:set_iteration}.}{,style=text_style}%
 %
 \gitEvalPython{iteration:range_iteration}{}{iteration/range_iteration.py}%
 \listingBox{exec:iteration:range_iteration}{Manually iterating over a \pythonilIdx{range}, in exactly the same way that we used in \cref{exec:iteration:list_iteration}.}{,style=python_console_style}%
@@ -267,7 +267,7 @@ Finally, it returns the list.
 To measure the runtime of this function, we first \pythonilIdx{import} the function \pythonilIdx{repeat}\pythonIdx{timeit!repeat} from the module~\pythonilIdx{timeit}.
 We tell \pythonilIdx{repeat} to call our function \pythonil{create_by_append} one time~(\pythonil{number=1}) and measure the consumed runtime.
 It will return the runtime in seconds and stored as a \pythonil{float}.
-However, factors like those mentioned above, scheduling by the operating system, maybe garbage collection by the \python\ iterpreter, and so on, a single measurement would not be very reliable\scite{P2002AI}.
+However, factors like those mentioned above, scheduling by the operating system, maybe garbage collection by the \python\ interpreter, and so on, a single measurement would not be very reliable\scite{P2002AI}.
 We thus instruct \pythonilIdx{repeat} function to take 50 such measurements~(argument \pythonil{repeat=50}).
 All of the measured runtimes are then return as a \pythonil{list[float]}.
 The documentation of \pythonilIdx{timeit}\scite{PSF:P3D:TPSL:TMETOSCS} says:%
@@ -425,7 +425,7 @@ Either way, \bashil{pytest --doctest-modules fileOrDirToTest} would also do the 
 The output in \cref{exec:iteration:list_flatten_iterables:doctest} shows that our function indeed fulfills the requirements imposed by its \pglspl{doctest}.%
 %
 \bestPractice{doctest}{%
-Whereever possible, the \pglspl{docstring} of functions, classes, and modules should contain \pglspl{doctest}. %
+Wherever possible, the \pglspl{docstring} of functions, classes, and modules should contain \pglspl{doctest}. %
 This provides \pglspl{unitTest} as well as examples as how the code should be used. %
 Since \pglspl{doctest} are usually brief, they are a quick and elegant way to complement more comprehensive \pglspl{unitTest} in separate files (see \cref{bp:functionUnitTest}).%
 }%

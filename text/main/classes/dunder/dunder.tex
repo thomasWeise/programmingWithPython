@@ -236,7 +236,7 @@ Differently from lists, new elements are not added at the end.
 Instead, they would be more like lists of a fixed length where new elements are placed at specific indices where they can be found again.
 These hash tables\scite{K1998SAS,CLRS2009ITA,SKS2019DSC} are very fast.
 They have an element-wise read, search, and update time complexity of~\bigOb{1}\scite{H2025PM:PBOTTCODDSIPP33,PSF:TPW:TC,N2022CCSFPO}.
-An element in a list~\pythonil{l} can be searched in \bigOb{\pythonil{len(l)}} instead, i.e., finding one paricular element is much slower.
+An element in a list~\pythonil{l} can be searched in \bigOb{\pythonil{len(l)}} instead, i.e., finding one particular element is much slower.
 
 As said, you can imagine that a hash table uses something like a list as backing store.
 How can we turn a list~\pythonil{l} with search complexity \bigOb{\pythonil{len(l)}} into a hash table with search complexity~\bigOb{1}?
@@ -390,7 +390,7 @@ So we always have to read the documentation thoroughly.%
 Part~1 of the \pythonil{Fraction} class: The initializer \dunder{init} and global constants.}%
 \afterpage{\clearpage}%
 %
-Much of the actual behavior of \python's syntactx is implemented by dunder methods.
+Much of the actual behavior of \python's syntax is implemented by dunder methods.
 Indeed, even the arithmetic operators~\pythonilIdx{+}, \pythonilIdx{-}, \pythonilIdx{*}, and \pythonilIdx{/}.
 This allows us to define new numerical types if we want.
 
@@ -532,7 +532,7 @@ Multiplying the fractions~$\frac{a}{b}$ and~$\frac{c}{d}$ yields~$\frac{a*c}{b*d
 Dividing~$\frac{a}{b}$ by~$\frac{c}{d}$ yields~$\frac{a*d}{b*c}$ for $b,c,d\neq0$.
 The dunder methods can be implemented according to the same schematic as before.
 We test multiplication by confirming that $\frac{6}{19}*\frac{3}{-7}=\frac{6 * 3}{19*-7}=\frac{18}{-133}=\frac{-18}{133}$.
-The division is tested by computing whether $\frac{6}{19}*\frac{3}{-7}=\frac{6 * -7}{19*3}=\frac{-42}{57}=\frac{3*-14}{3*19}$ indeed gives us~$\frac{-14}{19}$.
+The division is tested by computing whether $\frac{6}{19}/\frac{3}{-7}=\frac{6 * -7}{19*3}=\frac{-42}{57}=\frac{3*-14}{3*19}$ indeed gives us~$\frac{-14}{19}$.
 
 Now we also implement support for the \pythonilIdx{abs} function.
 \pythonilIdx{abs} returns the absolute value of a number.
@@ -1739,7 +1739,7 @@ So this is actually another example that, at this stage and with what you have l
 \label{fig:pythonDunder:3}%
 \end{figure}%
 %
-Besides the examples mentioned above, there are many more duner methods in \python\scite{H2025PM:EDMIP}.
+Besides the examples mentioned above, there are many more dunder methods in \python\scite{H2025PM:EDMIP}.
 We can only provide an abridged overview in \cref{fig:pythonDunder:1,fig:pythonDunder:2,fig:pythonDunder:3}.
 
 From \cref{fig:pythonDunder:1} we learn that there are three string representation dunder functions.
@@ -1802,7 +1802,7 @@ Nobody could have guessed that we would create our own class for rational number
 However, we could have implemented \dunder{radd} in a way that handles~\pythonils{int}.
 In that case, doing something like~\pythonil{5 + Fraction(3, 5)} would work.
 
-Besides these mathematical operators for useage in expressions, there are also in-place variants.
+Besides these mathematical operators for usage in expressions, there are also in-place variants.
 They are usually prefixed with~\inQuotes{\pythonil{i}.}
 For example, \dunder{iadd} corresponds to the~\pythonil{+=} operator.
 Doing \pythonil{a += b} would invoke~\pythonil{a.\_\_iadd\_\_(b)}, which then should update the value of~\pythonil{a} to be the sum of~\pythonil{a} and~\pythonil{b}.

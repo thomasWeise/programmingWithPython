@@ -339,7 +339,7 @@ If our \pythonil{sqrt} function is called millions of times in a loop processing
 \end{enumerate}%
 %
 In my opinion, it makes a lot of sense to extremely carefully check each parameter in functions which are either slow anyway or which are not often called.
-The tighter the performance requirements, the more frequently our functions are invoked, the fewer explicit checks can we affort.
+The tighter the performance requirements, the more frequently our functions are invoked, the fewer explicit checks can we afford.
 Safe coding therefore always is a trade-off.%
 %
 \FloatBarrier%
@@ -706,7 +706,7 @@ In this case, the division result would not be printed because the \pythonilIdx{
 \end{sloppypar}%
 %
 We also attempt to catch a possible \pythonilIdx{TypeError}.
-Such an error would occur if the function is invoked by an argument that is neither an \pythonil{int} nor a \pythonil{float} and that does not support divison.
+Such an error would occur if the function is invoked by an argument that is neither an \pythonil{int} nor a \pythonil{float} and that does not support division.
 This is a typical example of an error that we should \emph{not} attempt to catch.
 This error could only appear if another programmer was using our function incorrectly.
 We only process this error here for the sake of the example and print an appropriate message in the \pythonilIdx{except} block.
@@ -1034,7 +1034,7 @@ The test \pythonil{test_raises_arithmetic_error_1} simply feeds the value \pytho
 It expects that an \pythonilIdx{ArithmeticError} should be raised.
 It does not provide a specific \pythonil{match} \pgls{regex} against which the error message should be compared.
 The output of \pytest\ given in \cref{exec:exceptions:test_sqrt:pytest} shows us that this test fails.
-The reason is that the old implementation \pythonil{sqrt} simply returns~\pythonil{-1} for negative arguments.
+The reason is that the old implementation \pythonil{sqrt} simply returns~\pythonil{0.0} for negative arguments.
 It does not raise any error explicitly.
 Since the function call inside the \pythonil{with raises(ArithmeticError):} does not actually raise\pythonIdx{raise} an \pythonil{ArithmeticError}, the test fails.
 

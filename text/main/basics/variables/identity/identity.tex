@@ -44,22 +44,22 @@ Therefore, it holds that \pythonil{A == B}\pythonIdx{==} but \emph{not} \pythoni
 $A$~and~$B$ are two names for two distinct but equal objects.
 Then again, you can put jacket~$A$ into your wardrobe and when you take it out tomorrow, start calling it~$C$.
 Then $A$ and $C$ would be two names that refer to very same jacket, to identical objects.
-Now both \pythonil{A == C}\pythonIdx{==} and \pythonil{A is B}\pythonIdx{is} are \pythonil{True}.%
+Now both \pythonil{A == C}\pythonIdx{==} and \pythonil{A is C}\pythonIdx{is} are \pythonil{True}.%
 %
 %
 \begin{sloppypar}%
-\Cref{fig:variables:equalityAndIdentity} illlustrates this issue.
+\Cref{fig:variables:equalityAndIdentity} illustrates this issue.
 If we have two variables \pythonil{a=1.4142135623730951} and \pythonil{b=1.4142135623730953}, then they have different values and reference different objects (namely, the two different memory cells holding the two different \pythonil{float} values).
 In this case, \pythonil{a == b}\pythonIdx{==} and \pythonil{a is b}\pythonIdx{is} will both return \pythonil{False}.%
 \end{sloppypar}%
 %
 Now we can also have another variable \pythonil{c}, which may reference a \pythonil{float} object that holds the same value as the one referenced by~\pythonil{a}.
 This value would be stored somewhere else in memory.
-Then, \pythonil{a == b} is \pythonil{True}, because the variables have equal values.
-However, \pythonil{a is b} would be \pythonil{False}, because they still reference different objects.
+Then, \pythonil{a == c} is \pythonil{True}, because the variables have equal values.
+However, \pythonil{a is c} would be \pythonil{False}, because they still reference different objects.
 
 If I would declare a variable \pythonil{d = a}, then \pythonil{d} would point to exactly the same \pythonil{float} object as~\pythonil{a}.
-Now, both \pythonil{a == b} and \pythonil{a is b} are \pythonil{True}.
+Now, both \pythonil{a == d} and \pythonil{a is d} are \pythonil{True}.
 
 A simple example of the difference between equality and identity is given in program \programUrl{variables:identity_1} as \cref{lst:variables:identity_1}.
 Here, we declare a \pythonil{float} variable and store in it the value of~$\sqrt{2}$ (as exactly as it can be represented by a \python\ \pythonil{float}, that is), which just so happens to be \pythonil{1.4142135623730951}.
@@ -112,7 +112,10 @@ We can distinguish \emph{equality} from \emph{identity}.
 Equality is tested with the operator~\pythonilIdx{==} and inequality is tested with operator~\pythonilIdx{"!=}.
 Identity is tested with operator~\pythonilIdx{is} and un-identity with operator~\pythonilIdx{is not}.
 Two distinct objects can either be equal or unequal, but never identical.
-Two identical objects are always equal, i.e., \pythonil{A is B}$\Rightarrow$\pythonil{A == B}.%
+Two identical objects are usually equal, i.e., \pythonil{A is B}$\Rightarrow$\pythonil{A == B}.\footnote{%
+Identity does not guarantee equality, though:~%
+For example, if \pythonil{x} is \pythonilIdx{nan}, then \pythonil{x is x} is \pythonil{True} but \pythonil{x == x} is \pythonil{False}.%
+}%
 \endhsection%
 \FloatBarrier%
 \endhsection%

@@ -39,7 +39,7 @@ You just need to understand that \pythonils{float}\pythonIdx{float} have limited
 You can jump right to the next section.}%
 %
 The first part, the so-called \pgls{significand} or \pgls{mantissa}, consists of 52~bits, represents the digits of the number.
-52~bits can represent $52\log_2 10\approx 15$~to 16~decimal digits, meaning that we can represent numbers to a precision of about 15~digits.
+52~bits can represent $52/\log_2 10\approx 15$~to 16~decimal digits, meaning that we can represent numbers to a precision of about 15~digits.
 If we would just use 52~bits, then this would limit us to represent numbers maybe from~$0$ to~$2^{52}-1$ at a resolution of~$1$.
 Of course, we could also choose some other resolution, say~$0.001$.
 In this case, we could represent numbers from~$0$ to $0.001*(2^{52}-1)$ and the smallest non-zero number would be~$0.001$ instead of~$1$.
@@ -229,13 +229,13 @@ Hence, \pythonil{trunc(-0.6)}, \pythonil{trunc(-0.4)}, \pythonil{trunc(0.4)}, an
 
 Finally, \pythonilIdx{ceil} rounds to the nearest integer which is greater than or equal to its argument.
 \pythonil{ceil(0.4)} yields \pythonil{1} and \pythonil{-0.4} results in~\pythonil{0}.
-\pythonil{ceil(-11.1)} and \pythonil{ceil(-11.6)} both result in \pythonil{11}.
+\pythonil{ceil(-11.1)} and \pythonil{ceil(-11.6)} both result in \pythonil{-11}.
 \pythonil{ceil(11.6)} gives us~\pythonil{12}.
 
 You can also try to directly convert any datatype (that supports it) to an \pythonilIdx{int}.
 This works by simply putting it as argument to the function \pythonilIdx{int}.
 With \pythonils{float}\pythonIdx{float}, this works exactly as invoking \pythonilIdx{trunc}:
-\pythonil{int(0.9)} and \pythonil{int(-0.9)} both give us~\pythonil{1}.
+\pythonil{int(0.9)} and \pythonil{int(-0.9)} both give us~\pythonil{0}.
 \pythonil{11.6} yields~\pythonil{11}.
 
 The result of \pythonil{int(x)} and \pythonil{trunc(x)} is the same for all finite \pythonils{float}~\pythonil{x}.
@@ -415,7 +415,7 @@ Later in \cref{sec:exceptions}, we will learn what \pythonilsIdx{Exception} actu
 
 The important thing to realize is that an overflow of a \pythonilIdx{float} may either lead to the \pythonilIdx{inf} value or to an error that stops your computation from continuing.
 As another example, let us again import the natural logarithm function \pythonilIdx{log} and the Euler's constant~\pythonilIdx{e} from the \pythonilIdx{math} module by doing \pythonil{from math import e, log}\pythonIdx{from}\pythonIdx{math}\pythonIdx{import}.
-We now can compute the natural logrithm from the largest possible \pythonilIdx{float} via \pythonil{log(1.7976931348623157e+308)}.
+We now can compute the natural logarithm from the largest possible \pythonilIdx{float} via \pythonil{log(1.7976931348623157e+308)}.
 We get \pythonil{709.782712893384}.
 Raising~\numberE\ to this power by doing \pythonil{e ** 709.782712893384} leads to the slightly smaller number~\pythonil{1.7976931348622053e+308} due to the limited precision of the \pythonilIdx{float} type.
 However, if we try to raise~\numberE\ to a slightly larger power, and, for example, try to do \pythonil{e ** 709.782712893385}, we again face an \pythonilIdx{OverflowError}.
@@ -480,7 +480,7 @@ Does this sound very likely to you?%
 %
 \item Because we have some error in our computation, maybe a typo, maybe misplaced parentheses, maybe a mathematical misconception.%
 %
-\item Because someone deliberately sent corrupted data to the input of our computation in order to provoke unexpected or unintented behavior.%
+\item Because someone deliberately sent corrupted data to the input of our computation in order to provoke unexpected or unintended behavior.%
 %
 \end{enumerate}%
 %
@@ -497,7 +497,7 @@ It is not entirely impossible that someone tried to \emph{intentionally} and mal
 Maybe someone tries to trigger some otherwise impossible behavior of our code\dots
 Values like \pythonilIdx{nan} can be a real security concern\scite{C2026ROT2UCCAOONPA}.
 
-Therefore, if we want to further process results of a computation where such a thing might happen for one reasone or another, we often want to make sure that it is neither \pythonilIdx{inf} nor \pythonilIdx{-inf} nor \pythonilIdx{nan}.
+Therefore, if we want to further process results of a computation where such a thing might happen for one reason or another, we often want to make sure that it is neither \pythonilIdx{inf} nor \pythonilIdx{-inf} nor \pythonilIdx{nan}.
 This can be done via the function \pythonilIdx{isfinite}, which we can import from the \pythonilIdx{math} module\pythonIdx{import}\pythonIdx{from}, as you can see in \cref{exec:float_check_finite}.
 \pythonil{1e34} is a large number, but \pythonil{isfinite(1e34)} is certainly \pythonilIdx{True}.
 \pythonil{isfinite(inf)} and \pythonil{isfinite(nan)} are both \pythonilIdx{False}.
@@ -522,7 +522,7 @@ Real numbers in~\realNumbers\ are a whole different beast.
 They include \pgls{irrational} numbers like~$\sqrt{2}$ and \pgls{transcendental} numbers like~\numberPi.
 These numbers are needed \emph{often} and they have infinitely many fractional digits.
 Thus, there is no way to exactly represent them in computer memory exactly.
-Another problem is that we may need both very large numbers like~$10^{300}$ and very small numbery like~$10^{-300}$.
+Another problem is that we may need both very large numbers like~$10^{300}$ and very small numbers like~$10^{-300}$.
 
 Floating point numbers\scite{G2023CAIP}, provided as the \python\ datatype \pythonilIdx{float}, solve all of these problems (to some degree).
 They offer a precision of about 15~digits for a wide range of large and small numbers.
